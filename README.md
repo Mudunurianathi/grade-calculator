@@ -43,6 +43,15 @@ The program prompts the user for the number of categories and the details of eac
 
 ## Setup Instruction 
 
+## Running the Program 
+
+1. Clone the GitHub repository.
+2. Open a terminal in grade calculator.
+3. Compile the program using javac src/Main.java.
+4. Run the program using java -cp src Main.
+
+The program currently displays a welcome message.
+
 ## Requirements
 
 - Java Development Kit (JDK)
@@ -59,7 +68,7 @@ An example will be added once the MVP is completed.
 - [x] Create GitHub repository
 - [x] Create Eisenhower matrix
 - [x] Create project flowchart
-- [ ] Add Main.java to a src/ folder that prints a start message
+- [x] Add Main.java to a src/ folder that prints a start message
 - [ ] Create a Category class with a name, weight, current score and getters
 - [ ] Ask for the number of categories and read each one's name and weight into an ArrayList<Category> with scores for everything but the final one
 - [ ] Reject letters and others where there is supposed to be a number
