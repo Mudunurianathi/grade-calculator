@@ -69,7 +69,7 @@ An example will be added once the MVP is completed.
 - [x] Create Eisenhower matrix
 - [x] Create project flowchart
 - [x] Add Main.java to a src/ folder that prints a start message
-- [ ] Create a Category class with a name, weight, current score and getters
+- [x] Create a Category class with a name, weight, current score and getters
 - [ ] Ask for the number of categories and read each one's name and weight into an ArrayList<Category> with scores for everything but the final one
 - [ ] Reject letters and others where there is supposed to be a number
 - [ ] Check that the weights add up to 100%
