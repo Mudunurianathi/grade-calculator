@@ -6,12 +6,13 @@ import java.util.ArrayList;
 
 /**
  * Grade Calculator
- * Collects grading category information to calculate
- * the score needed on a final exam.
+ * Collects and validates grading category information
+ * to calculate the score needed on a final exam.
  *
- * @author Anathi Mudunuri, CS 19300
- * @version November 29, 2026
+ * @author Anathi Mudunuri CS 19300
+ * @version November 29th, 2026
  */
+
 public class Main {
 
     public static void main(String[] args) throws IOException {
@@ -23,8 +24,7 @@ public class Main {
         System.out.println("Welcome to the Grade Calculator!");
         System.out.println("Find out what score you need on your final exam.");
 
-        System.out.print("Enter the number of categories, including the final: ");
-        int numberOfCategories = Integer.parseInt(input.readLine());
+        int numberOfCategories = readCategoryCount(input);
 
         for (int i = 0; i < numberOfCategories; i++) {
             System.out.println("\nCategory " + (i + 1));
@@ -32,14 +32,22 @@ public class Main {
             System.out.print("Enter category name: ");
             String name = input.readLine();
 
-            System.out.print("Enter category weight (%): ");
-            double weight = Double.parseDouble(input.readLine());
+            while (name.trim().isEmpty()) {
+                System.out.println("Category name cannot be empty.");
+                System.out.print("Enter category name: ");
+                name = input.readLine();
+            }
 
+            double weight = readNumber(input,
+                    "Enter category weight (%): ", 0.01, 100);
+
+            // The final exam has no current score yet,
+            // so -1 represents an unknown score.
             double currentScore = -1;
 
             if (i != numberOfCategories - 1) {
-                System.out.print("Enter your current score (%): ");
-                currentScore = Double.parseDouble(input.readLine());
+                currentScore = readNumber(input,
+                        "Enter your current score (%): ", 0, 100);
             }
 
             Category category = new Category(name, weight, currentScore);
@@ -61,6 +69,53 @@ public class Main {
         }
 
         input.close();
+    }
+
+    public static int readCategoryCount(BufferedReader input)
+            throws IOException {
+
+        while (true) {
+            System.out.print(
+                    "Enter the number of categories, including the final: ");
+
+            try {
+                int number = Integer.parseInt(input.readLine().trim());
+
+                if (number >= 2) {
+                    return number;
+                }
+
+                System.out.println("Enter at least 2 categories.");
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Enter a whole number.");
+            }
+        }
+    }
+
+    public static double readNumber(BufferedReader input,
+            String prompt, double minimum, double maximum)
+            throws IOException {
+
+        // Reuse this method for weights and scores to avoid
+        // repeating the same input validation logic.
+        while (true) {
+            System.out.print(prompt);
+
+            try {
+                double number = Double.parseDouble(input.readLine());
+
+                if (number >= minimum && number <= maximum) {
+                    return number;
+                }
+
+                System.out.println("Enter a number between "
+                        + minimum + " and " + maximum + ".");
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
+            }
+        }
     }
 }
 
