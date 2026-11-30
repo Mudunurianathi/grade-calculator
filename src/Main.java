@@ -74,7 +74,27 @@ public class Main {
 	System.out.println("Your target grade percentage: "
         	+ targetGrade + "%");
 
-        System.out.println("\nYour categories:");
+	double weightedScore = 0;
+	double finalWeight = 0;
+
+	for (Category category : categories) {
+    	    if (category.getCurrentScore() == -1) {
+        	finalWeight = category.getWeight();
+    	    } else {
+        	weightedScore += category.getCurrentScore()
+                	* category.getWeight() / 100;
+    	    }
+	}
+
+	double requiredFinalScore = (targetGrade - weightedScore)
+        	/ finalWeight * 100;
+
+	System.out.println("\nCurrent weighted points: " + weightedScore);
+
+	System.out.printf("Required final exam score: %.2f%%%n",
+        	requiredFinalScore);        
+
+	System.out.println("\nYour categories:");
 
         for (Category category : categories) {
             System.out.println("Name: " + category.getName());
