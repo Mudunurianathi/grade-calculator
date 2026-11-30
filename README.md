@@ -47,7 +47,7 @@ The program prompts the user for the number of categories and the details of eac
 
 1. Clone the GitHub repository.
 2. Open a terminal in grade calculator.
-3. Compile the program using javac src/Main.java.
+3. Compile the program using javac src/*.java.
 4. Run the program using java -cp src Main.
 
 The program currently displays a welcome message.
