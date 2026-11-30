@@ -73,7 +73,7 @@ An example will be added once the MVP is completed.
 - [x] Ask for the number of categories and read each one's name and weight into an ArrayList<Category> with scores for everything but the final one
 - [x] Reject letters and others where there is supposed to be a number
 - [x] Check that the weights add up to 100%
-- [ ] Convert the target letter into a percentage
+- [x] Convert the target letter into a percentage
 - [ ] Calculate the score needed on the final to reach the target percentage
 - [ ] Print the needed score
 - [ ] Test with the course syllabus I used to calculate my grade by hand
