@@ -68,6 +68,11 @@ public class Main {
 	}
 
 	System.out.println("\nCategory weights successfully add up to 100%.");
+	
+	double targetGrade = readTargetGrade(input);
+
+	System.out.println("Your target grade percentage: "
+        	+ targetGrade + "%");
 
         System.out.println("\nYour categories:");
 
@@ -132,5 +137,27 @@ public class Main {
             }
         }
     }
-}
+    public static double readTargetGrade(BufferedReader input)
+        throws IOException {
 
+    while (true) {
+        System.out.print("Enter your target letter grade: ");
+        String grade = input.readLine().trim().toUpperCase();
+
+        switch (grade) {
+            case "A":
+                return 90;
+            case "B":
+                return 80;
+            case "C":
+                return 70;
+            case "D":
+                return 60;
+            case "F":
+                return 0;
+            default:
+                System.out.println("Invalid grade. Enter A, B, C, D, or F.");
+	    }
+        }
+    }
+}
