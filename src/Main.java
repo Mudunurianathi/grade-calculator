@@ -52,7 +52,22 @@ public class Main {
 
             Category category = new Category(name, weight, currentScore);
             categories.add(category);
+       
         }
+       	double totalWeight = 0;
+
+	for (Category category : categories) {
+    	    totalWeight += category.getWeight();
+	}
+
+	if (Math.abs(totalWeight - 100) > 0.000001) {
+    	    System.out.println("Error: Category weights must add up to 100%.");
+            System.out.println("Your total weight is " + totalWeight + "%.");
+            input.close();
+            return;
+	}
+
+	System.out.println("\nCategory weights successfully add up to 100%.");
 
         System.out.println("\nYour categories:");
 
