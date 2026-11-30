@@ -91,8 +91,17 @@ public class Main {
 
 	System.out.println("\nCurrent weighted points: " + weightedScore);
 
-	System.out.printf("Required final exam score: %.2f%%%n",
-        	requiredFinalScore);        
+	if (requiredFinalScore > 100) {
+    	   System.out.printf("You would need %.2f%% on your final exam.%n",
+            	   requiredFinalScore);
+    	   System.out.println("Your target grade is not achievable.");
+	} else if (requiredFinalScore <= 0) {
+    	    System.out.println("You have already secured your target grade!");
+            System.out.println("You need 0% on your final exam.");
+	} else {
+    	    System.out.printf("You need %.2f%% on your final exam "
+            	    + "to achieve your target grade.%n", requiredFinalScore);
+	}        
 
 	System.out.println("\nYour categories:");
 
