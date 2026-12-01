@@ -76,7 +76,7 @@ An example will be added once the MVP is completed.
 - [x] Convert the target letter into a percentage
 - [x] Calculate the score needed on the final to reach the target percentage
 - [x] Print the needed score
-- [ ] Test with the course syllabus I used to calculate my grade by hand
+- [x] Test with the course syllabus I used to calculate my grade by hand
 - [x] Create a feature branch
 - [x] Implement one feature from the Schedule quadrant
 - [x] Test the new feature and original MVP
