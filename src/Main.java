@@ -103,19 +103,7 @@ public class Main {
             	    + "to achieve your target grade.%n", requiredFinalScore);
 	}        
 
-	System.out.println("\nYour categories:");
-
-        for (Category category : categories) {
-            System.out.println("Name: " + category.getName());
-            System.out.println("Weight: " + category.getWeight() + "%");
-
-            if (category.getCurrentScore() == -1) {
-                System.out.println("Current score: Final exam");
-            } else {
-                System.out.println("Current score: "
-                        + category.getCurrentScore() + "%");
-            }
-        }
+	printSummary(categories);
 
         input.close();
     }
@@ -188,5 +176,55 @@ public class Main {
                 System.out.println("Invalid grade. Enter A, B, C, D, or F.");
 	    }
         }
+    }
+
+    
+    /**
+     * Displays a summary table of all grading categories.
+     */
+    public static void printSummary(ArrayList<Category> categories) {
+
+        double totalWeight = 0;
+        double totalPoints = 0;
+
+        System.out.println("\nCATEGORY SUMMARY");
+        System.out.println("----------------------------------------------------------");
+
+        System.out.printf("%-20s %10s %10s %10s%n",
+                "Category", "Weight", "Score", "Points");
+
+        System.out.println("----------------------------------------------------------");
+
+        for (Category category : categories) {
+
+            totalWeight += category.getWeight();
+
+            if (category.getCurrentScore() == -1) {
+
+                System.out.printf("%-20s %9.2f%% %10s %10s%n",
+                        category.getName(),
+                        category.getWeight(),
+                        "Pending",
+                        "N/A");
+
+            } else {
+
+                double points = category.getWeight()
+                        * category.getCurrentScore() / 100;
+
+                totalPoints += points;
+
+                System.out.printf("%-20s %9.2f%% %9.2f%% %10.2f%n",
+                        category.getName(),
+                        category.getWeight(),
+                        category.getCurrentScore(),
+                        points);
+            }
+        }
+
+        System.out.println("----------------------------------------------------------");
+
+        System.out.printf("%-20s %9.2f%% %10s %10.2f%n",
+                "Total", totalWeight, "", totalPoints);
     }
 }
