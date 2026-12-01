@@ -10,10 +10,15 @@ import java.util.ArrayList;
  * to calculate the score needed on a final exam.
  *
  * @author Anathi Mudunuri CS 19300
- * @version November 29th, 2026
+ * @version November 30th, 2026
  */
 
 public class Main {
+    
+    /**
+     * Collects category information and calculates the 
+     * score needed on the final exam.
+     */
 
     public static void main(String[] args) throws IOException {
         BufferedReader input = new BufferedReader(
@@ -25,7 +30,8 @@ public class Main {
         System.out.println("Find out what score you need on your final exam.");
 
         int numberOfCategories = readCategoryCount(input);
-
+	
+	// Collect the name, weight, and score of each category.
         for (int i = 0; i < numberOfCategories; i++) {
             System.out.println("\nCategory " + (i + 1));
 
@@ -54,7 +60,9 @@ public class Main {
             categories.add(category);
        
         }
-       	double totalWeight = 0;
+       	
+	// Make sure that all category weights add up to 100%
+	double totalWeight = 0;
 
 	for (Category category : categories) {
     	    totalWeight += category.getWeight();
@@ -77,6 +85,9 @@ public class Main {
 	double weightedScore = 0;
 	double finalWeight = 0;
 
+	// Calculate the weighted points already earned
+	// and identify the weight of the final exam.
+
 	for (Category category : categories) {
     	    if (category.getCurrentScore() == -1) {
         	finalWeight = category.getWeight();
@@ -91,6 +102,7 @@ public class Main {
 
 	System.out.println("\nCurrent weighted points: " + weightedScore);
 
+	// Display a message based on the required score.
 	if (requiredFinalScore > 100) {
     	   System.out.printf("You would need %.2f%% on your final exam.%n",
             	   requiredFinalScore);
@@ -107,6 +119,11 @@ public class Main {
 
         input.close();
     }
+
+    /*
+     * Reads and validates the number of grading categories.
+     * Must do at least two categories, including the final exam category.
+     */
 
     public static int readCategoryCount(BufferedReader input)
             throws IOException {
@@ -129,6 +146,11 @@ public class Main {
             }
         }
     }
+
+    /**
+     * Reads a number and checks that it is within 
+     * the specfied minimum and maximum.
+     */
 
     public static double readNumber(BufferedReader input,
             String prompt, double minimum, double maximum)
@@ -154,26 +176,33 @@ public class Main {
             }
         }
     }
+
+
+    /**
+     * Reads the target letter grade and converts it
+     * to the corresponding percentage.
+     */
+
     public static double readTargetGrade(BufferedReader input)
-        throws IOException {
+            throws IOException {
 
-    while (true) {
-        System.out.print("Enter your target letter grade: ");
-        String grade = input.readLine().trim().toUpperCase();
+        while (true) {
+           System.out.print("Enter your target letter grade: ");
+           String grade = input.readLine().trim().toUpperCase();
 
-        switch (grade) {
-            case "A":
-                return 90;
-            case "B":
-                return 80;
-            case "C":
-                return 70;
-            case "D":
-                return 60;
-            case "F":
-                return 0;
-            default:
-                System.out.println("Invalid grade. Enter A, B, C, D, or F.");
+           switch (grade) {
+              case "A":
+                 return 90;
+              case "B":
+                 return 80;
+              case "C":
+                 return 70;
+              case "D":
+                 return 60;
+              case "F":
+                 return 0;
+              default:
+                 System.out.println("Invalid grade. Enter A, B, C, D, or F.");
 	    }
         }
     }
@@ -181,6 +210,7 @@ public class Main {
     
     /**
      * Displays a summary table of all grading categories.
+     * including their weights, scores, and weighted points.
      */
     public static void printSummary(ArrayList<Category> categories) {
 
