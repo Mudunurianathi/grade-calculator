@@ -138,7 +138,7 @@ Total                   100.00%                 58.00
 - [x] Implement one feature from the Schedule quadrant
 - [x] Test the new feature and original MVP
 - [x] Merge the feature branch into main
-- [ ] Clean up the comments and README
+- [x] Clean up the comments and README
 - [ ] Test the setup instructions using a freshly cloned repository
 - [ ] Record a 3-4 minute video walkthrough
 
